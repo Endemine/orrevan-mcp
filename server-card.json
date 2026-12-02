@@ -1,0 +1,87 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+    "version": "1.0",
+    "protocolVersion": "2025-06-18",
+    "name": "com.orrevan/public",
+    "serverInfo": {
+        "name": "com.orrevan/public",
+        "title": "Orrevan (public info)",
+        "version": "1.0.0"
+    },
+    "description": "Public, read-only facts about Orrevan: chat models with prices, company and contact info, key pages. For model calls use the OpenAI-compatible API at https://orrevan.com/api/v1.",
+    "iconUrl": "https://orrevan.com/brand/orrevan-icon-512.png",
+    "documentationUrl": "https://orrevan.com/llms.txt",
+    "websiteUrl": "https://orrevan.com",
+    "endpoint": "https://orrevan.com/api/mcp",
+    "transport": {
+        "type": "streamable-http",
+        "endpoint": "https://orrevan.com/api/mcp"
+    },
+    "capabilities": {
+        "tools": {
+            "listChanged": false
+        }
+    },
+    "authentication": {
+        "required": false,
+        "schemes": []
+    },
+    "tools": [
+        {
+            "name": "list_models",
+            "title": "List models and prices",
+            "description": "Lists Orrevan's chat models with id, name, image input support, reasoning levels, availability and the customer price in USD per 1M tokens. Read-only, no login needed.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "vision": {
+                        "type": "boolean",
+                        "description": "Only models that accept images"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
+            "name": "get_site_info",
+            "title": "Get site and contact info",
+            "description": "Short summary of Orrevan, the operating company with address, email and phone, and links to key pages (about, docs, CLI, legal). Read-only.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "language": {
+                        "type": "string",
+                        "enum": [
+                            "en",
+                            "de"
+                        ],
+                        "description": "Language of the summary and page links"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+            }
+        },
+        {
+            "name": "get_llms_txt",
+            "title": "Get llms.txt",
+            "description": "Returns orrevan.com/llms.txt, a Markdown overview of the site for AI agents. Read-only.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+            },
+            "annotations": {
+                "readOnlyHint": true,
+                "openWorldHint": false
+            }
+        }
+    ]
+}
